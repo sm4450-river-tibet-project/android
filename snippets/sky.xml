@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+
+  <!-- SM4450 — Xiaomi Redmi 12 5G (sky) -->
+
+  <!-- LineageOS 24 kernel-platform workspace for Linux 6.12:
+       build/kernel, common, common-modules, prebuilts, external under
+       kernel/platform/kernel-6.12/ -->
+  <include name="snippets/kernel-6.12.xml" />
+
+  <remote  name="tibet"
+           fetch="https://github.com/sm4450-river-tibet-project" />
+
+  <remote  name="clo"
+           fetch="https://git.codelinaro.org/clo/la" />
+
+  <project path="device/xiaomi/sky"
+           name="android_device_xiaomi_sky"
+           remote="tibet"
+           revision="lineage-24.0" />
+
+  <project path="device/xiaomi/sm4450-common"
+           name="android_device_xiaomi_sm4450-common"
+           remote="tibet"
+           revision="lineage-24.0" />
+
+  <!-- CLO kernel.lnx.6.12.r70-rel + ravelin port. The CLO tree hardcodes
+       //soc-repo: labels, so it is mounted as soc-repo/. -->
+  <project path="kernel/platform/kernel-6.12/soc-repo"
+           name="android_kernel_xiaomi_sm4450"
+           remote="tibet"
+           revision="lineage-24.0" />
+
+  <!-- CLO vendor devicetree (kernel.lnx.6.12.r1-rel), nested where the
+       kernel tree expects it. -->
+  <project path="kernel/platform/kernel-6.12/soc-repo/arch/arm64/boot/dts/vendor"
+           name="platform/vendor/qcom-opensource/devicetree"
+           remote="clo"
+           revision="kernel.lnx.6.12.r1-rel"
+           clone-depth="1" />
+
+</manifest>
