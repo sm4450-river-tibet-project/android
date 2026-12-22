@@ -69,6 +69,7 @@
     <copyfile src="sky-shim/msm_kernel_extensions.bzl" dest="kernel/platform/kernel-6.12/build/msm_kernel_extensions.bzl" />
     <copyfile src="sky-shim/qcom_build_extensions/BUILD.bazel" dest="kernel/platform/kernel-6.12/build/qcom_build_extensions/BUILD.bazel" />
     <copyfile src="sky-shim/device.bazelrc" dest="kernel/platform/kernel-6.12/device.bazelrc" />
+    <copyfile src="sky-shim/find-ignore" dest="kernel/platform/.find-ignore" />
   </project>
 
   <!-- CLO opensource techpack vendor modules: display-drivers, graphics-kernel,
