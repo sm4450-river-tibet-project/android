@@ -89,4 +89,10 @@
   <project path="device/qcom/sepolicy_vndr/sm8750" name="LineageOS/android_device_qcom_sepolicy_vndr" groups="qcom,pakala-vendor" revision="lineage-24.0-caf-sm8750" />
   <project path="device/qcom/sepolicy_vndr/sm8850" name="LineageOS/android_device_qcom_sepolicy_vndr" groups="qcom,kaanapali-vendor" revision="lineage-24.0-caf-sm8850" />
 
+  <!-- Proprietary vendor blobs extracted from the stock 206 partition images. -->
+  <project path="vendor/xiaomi/sky"
+           name="android_vendor_xiaomi_sky"
+           remote="tibet"
+           revision="lineage-24.0" />
+
 </manifest>
