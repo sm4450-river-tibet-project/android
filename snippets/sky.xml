@@ -31,6 +31,14 @@
            remote="tibet"
            revision="lineage-24.0" />
 
+  <!-- Vendor devicetree: fork of CLO kernel.lnx.6.12.r1-rel @ 64975bd
+       (+ qcom/display, + ravelin sky DTS). Nested where the kernel tree
+       expects it. -->
+  <project path="kernel/platform/kernel-6.12/soc-repo/arch/arm64/boot/dts/vendor"
+           name="android_kernel_xiaomi_sm4450-devicetrees"
+           remote="tibet"
+           revision="lineage-24.0" />
+
   <!-- AOSP bazel_common_rules: CLO kleaf-scripts load
        //build/bazel_common_rules/dist:dist.bzl. Shipped by the LineageOS
        kernel-5.15/6.1/6.6 snippets, absent from kernel-6.12. -->
@@ -39,12 +47,46 @@
            revision="main-kernel-build-2024"
            remote="aosp" />
 
-  <!-- CLO vendor devicetree (kernel.lnx.6.12.r1-rel), nested where the
-       kernel tree expects it. -->
-  <project path="kernel/platform/kernel-6.12/soc-repo/arch/arm64/boot/dts/vendor"
-           name="platform/vendor/qcom-opensource/devicetree"
-           remote="clo"
-           revision="kernel.lnx.6.12.r1-rel"
-           clone-depth="1" />
+  <!-- kernel/common: AOSP android16-6.12-2026-06 + sky TEMP DEBUG spash paints. -->
+  <remove-project name="kernel/common" />
+  <project path="kernel/platform/kernel-6.12/common"
+           name="android_kernel_common_6.12"
+           remote="tibet"
+           revision="lineage-24.0"
+           groups="kernel-platform,kernel-platform-612" />
+
+  <!-- kernel/build: AOSP main-kernel-2025 + CLO compat bool flags (same linkfiles). -->
+  <remove-project name="kernel/build" />
+  <project path="kernel/platform/kernel-6.12/build/kernel"
+           name="android_kernel_build_6.12"
+           remote="tibet"
+           revision="lineage-24.0"
+           groups="kernel-platform,kernel-platform-612">
+    <linkfile src="kleaf/bazel.sh" dest="kernel/platform/kernel-6.12/tools/bazel" />
+    <linkfile src="kleaf/bzlmod/bazel.MODULE.bazel" dest="kernel/platform/kernel-6.12/MODULE.bazel" />
+    <linkfile src="kleaf/bzlmod/bazel.WORKSPACE.bzlmod" dest="kernel/platform/kernel-6.12/WORKSPACE.bzlmod" />
+  </project>
+
+  <!-- build/soong: LineageOS lineage-24.0 + local build env patches. -->
+  <remove-project name="LineageOS/android_build_soong" />
+  <project path="build/soong"
+           name="android_build_soong"
+           remote="tibet"
+           revision="lineage-24.0"
+           groups="pdk,tradefed,sysui-studio" />
+
+  <!-- sepolicy_vndr: sky edits only the sm8450 branch of the policy tree.
+       The other CAF revisions stay on LineageOS upstream. -->
+  <remove-project name="LineageOS/android_device_qcom_sepolicy_vndr" />
+  <project path="device/qcom/sepolicy_vndr/sm8450"
+           name="android_device_qcom_sepolicy_vndr_sm8450"
+           remote="tibet"
+           revision="lineage-24.0"
+           groups="qcom,waipio-vendor" />
+  <project path="device/qcom/sepolicy_vndr/legacy-um" name="LineageOS/android_device_qcom_sepolicy_vndr" groups="qcom,lahaina" revision="lineage-24.0-legacy-um" />
+  <project path="device/qcom/sepolicy_vndr/sm8550" name="LineageOS/android_device_qcom_sepolicy_vndr" groups="qcom,kailua-vendor" revision="lineage-24.0-caf-sm8550" />
+  <project path="device/qcom/sepolicy_vndr/sm8650" name="LineageOS/android_device_qcom_sepolicy_vndr" groups="qcom,lanai-vendor" revision="lineage-24.0-caf-sm8650" />
+  <project path="device/qcom/sepolicy_vndr/sm8750" name="LineageOS/android_device_qcom_sepolicy_vndr" groups="qcom,pakala-vendor" revision="lineage-24.0-caf-sm8750" />
+  <project path="device/qcom/sepolicy_vndr/sm8850" name="LineageOS/android_device_qcom_sepolicy_vndr" groups="qcom,kaanapali-vendor" revision="lineage-24.0-caf-sm8850" />
 
 </manifest>
